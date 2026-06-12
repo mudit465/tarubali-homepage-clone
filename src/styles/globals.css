@@ -1,0 +1,66 @@
+/* ── Google Fonts ──────────────────────────────────────────────────
+   Import Cormorant Garamond (display serif) + Inter (body sans).
+   Both are free and self-hostable via `fontsource` npm packages
+   for production builds.
+───────────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS custom properties ───────────────────────────────────────── */
+:root {
+  --color-cream:      #faf8f2;
+  --color-dark:       #1a1208;
+  --color-brown:      #2a1f0a;
+  --color-muted:      #8b6e3a;
+  --color-gold:       #c49a4a;
+  --color-border:     rgba(42, 31, 10, 0.10);
+
+  --font-serif:  'Cormorant Garamond', Georgia, serif;
+  --font-sans:   'Inter', system-ui, sans-serif;
+
+  --nav-height:  76px;
+}
+
+/* ── Base reset additions ─────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-brown);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+/* ── Reduced motion support ────────────────────────────────────────
+   GSAP respects prefers-reduced-motion automatically when you
+   add this in your GSAP defaults. This CSS handles any non-GSAP
+   animations (transitions, keyframes).
+───────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Focus visible ring (accessibility) ───────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* ── Utility: page content offset for fixed navbar ─────────────────── */
+.page-content {
+  padding-top: var(--nav-height);
+}
